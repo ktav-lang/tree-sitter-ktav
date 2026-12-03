@@ -93,3 +93,4 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 [dependencies]
 tree-sitter-ktav    = { path = "../tree-sitter-ktav" }
 ```
+

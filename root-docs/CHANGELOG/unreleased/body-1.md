@@ -63,3 +63,4 @@
   之前运行 `tree-sitter generate`，并用 `git diff --exit-code` 保护
   `src/grammar.json`、`src/node-types.json`、`src/parser.c` 与
   `src/tree_sitter/*` 不与 `grammar.js` 产生漂移。
+
