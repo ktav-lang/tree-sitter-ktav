@@ -53,6 +53,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+上面的示例安装的是**已发布**的 crate（`0.8.1`）。0.9.0 尚未发布；要在
+发布前试用本仓库的 0.9.0 语法包，请改用本地路径依赖：
+
+```toml
+[dependencies]
+tree-sitter-ktav    = { path = "../tree-sitter-ktav" }
+```
+
 ### Node.js（`tree-sitter` 包）
 
 npm 包提供原生源码，而不是预编译的 `.node` 二进制文件。
@@ -182,8 +190,12 @@ CLI 即可构建。
 
 ## 状态
 
-`0.8.1` — 面向 [Ktav 0.8.1](https://github.com/ktav-lang/spec/blob/v0.8.1/versions/0.8/spec.md) 语法的 Tree-sitter 语法包。
-语法可无错误地解析所有固定的 spec 0.8 有效样例，并将每个根
+`0.9.0` — 面向 [Ktav 0.8.1](https://github.com/ktav-lang/spec/blob/v0.8.1/versions/0.8/spec.md) 语法的 Tree-sitter 语法包；Ktav 0.9 保留该语法（[0.9 草案](https://github.com/ktav-lang/spec/blob/6390786b6de71823d8cae496e5e270bd10950238/versions/0.9/spec.md)）。
+语法包由 Rust 一致性套件在固定于 `spec/versions/0.8` 的语料上验证
+（Ktav **0.8.1**，340 个样例：228 valid、90 invalid、5 unrepresentable、
+4 parseable-unrepresentable、13 strict-lossy）；CI 的 Tree-sitter 作业只
+覆盖 `test/corpus` 中自己的语料。一致性 runner 保持固定在 0.8：0.9 草案
+语料未接入其中。语法可无错误地解析所有固定的 spec 0.8 有效样例，并将每个根
 Object/Array 与 JSON 预期结果核对。除需验证键的错误（`DuplicateKey`、
 `KeyPathConflict`）或解析前检查原始 UTF-8 字节的错误（`InvalidUtf8`）外，
 每个无效样例都会产生语法错误。
