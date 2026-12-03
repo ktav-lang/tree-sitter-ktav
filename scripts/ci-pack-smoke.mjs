@@ -55,8 +55,13 @@ function checkCommon(root, manifest) {
   for (const rel of SHARED_PARSER_FILES) expectFile(root, rel);
 }
 
-function run(cmd, cmdArgs, cwd, label) {
-  const res = spawnSync(cmd, cmdArgs, { cwd, encoding: "utf8", shell: false });
+function run(cmd, cmdArgs, cwd, label, extraEnv) {
+  const res = spawnSync(cmd, cmdArgs, {
+    cwd,
+    encoding: "utf8",
+    shell: false,
+    env: extraEnv ? { ...process.env, ...extraEnv } : undefined,
+  });
   if (res.status !== 0) {
     console.error(res.stdout);
     console.error(res.stderr);
@@ -100,9 +105,12 @@ if (mode === "npm") {
   }
 
   // 3. Consumer project in a temp dir; installs the packed .tgz plus
-  //    the peer `tree-sitter` runtime. The install runs the package's
-  //    own install script (node-gyp-build), compiling parser.c and
-  //    scanner.c from the tarball alone.
+  //    the peer `tree-sitter` runtime. This mirrors an ordinary external
+  //    npm consumer: NO extra build tooling here, and the first check
+  //    must pass with plain `npm install` alone. `node-gyp` (needed
+  //    only for the explicit rebuild) is installed later from a
+  //    separate tooling directory, so the consumer keeps no node-gyp
+  //    dependency.
   const consumer = path.join(workDir, "consumer");
   fs.mkdirSync(consumer, { recursive: true });
   fs.writeFileSync(
@@ -150,7 +158,29 @@ if (mode === "npm") {
   `;
   run(process.execPath, ["-e", installCheck], consumer, "plain-install require/parse check");
 
-  // 3b. The shipped package.json has `install: node-gyp-build` and the
+  // 3b. Isolated node-gyp tooling: a separate directory with its own
+  //     minimal package.json, so the consumer never carries a node-gyp
+  //     dependency and the plain-install check above stays honest.
+  const toolingDir = path.join(workDir, "rebuild-tools");
+  fs.mkdirSync(toolingDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(toolingDir, "package.json"),
+    JSON.stringify(
+      {
+        name: "ktav-pack-smoke-rebuild-tools",
+        private: true,
+        version: "1.0.0",
+        dependencies: {
+          "node-gyp": "^11.0.0",
+        },
+      },
+      null,
+      2,
+    ) + "\n",
+  );
+  run("npm", ["install", "--no-package-lock"], toolingDir, "npm install (node-gyp tooling)");
+
+  // 3c. The shipped package.json has `install: node-gyp-build` and the
   //     npm "files" allowlist ships no prebuilds, so the install step is
   //     a no-op when no prebuilt binary exists. The package's own
   //     scripts/rebuild-node.mjs runs node-gyp-build with
@@ -158,7 +188,14 @@ if (mode === "npm") {
   //     the *extracted tgz* copy in the consumer's node_modules (realpath,
   //     so a symlink back to the checkout cannot be built instead).
   const pkgDir = fs.realpathSync(path.join(fs.realpathSync(path.join(consumer, "node_modules")), pkg.name));
-  run(process.execPath, ["scripts/rebuild-node.mjs"], pkgDir, "rebuild packaged module from source (rebuild-node.mjs)");
+  // rebuild-node.mjs -> node-gyp-build spawns the `node-gyp` CLI, so it
+  // must find the tooling-local install via
+  // <toolingDir>/node_modules/.bin — never the consumer's node_modules.
+  const binDir = path.join(toolingDir, "node_modules", ".bin");
+  const pathSep = process.platform === "win32" ? ";" : ":";
+  run(process.execPath, ["scripts/rebuild-node.mjs"], pkgDir, "rebuild packaged module from source (rebuild-node.mjs)", {
+    PATH: `${binDir}${pathSep}${process.env.PATH ?? ""}`,
+  });
 
   // 4. Provenance: the module the consumer resolves must live inside
   //    the consumer's own node_modules (realpath, so symlinks back to
