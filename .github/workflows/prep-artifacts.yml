@@ -1,0 +1,79 @@
+# Release-prep helper: produces the byte outputs that a version bump
+# invalidates, WITHOUT committing them. `tree-sitter generate` re-derives
+# src/parser.c (including the `.metadata` block that mirrors
+# tree-sitter.json's metadata.version) and the docs generator rebuilds
+# README/CHANGELOG Markdown from root-docs/ source units. A human takes
+# the artifact bytes from this run and commits them; the drift guards in
+# ci.yml and release.yml stay exactly as strict as before.
+#
+# Unprivileged: contents: read only, no secrets, no push. Triggered on
+# pull_request so the artifacts exist for a branch PR before merge.
+name: Prep 0.9.0 artifacts
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parser:
+    name: Generated parser sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Same pin as ci.yml / release.yml: generated artifacts are only
+      # reproducible against one CLI minor.
+      - name: Install tree-sitter CLI
+        run: npm install -g tree-sitter-cli@0.26.8
+
+      - name: Regenerate parser
+        run: tree-sitter generate
+
+      - name: Upload generated parser sources
+        uses: actions/upload-artifact@v4
+        with:
+          name: parser-generated
+          retention-days: 7
+          path: |
+            src/grammar.json
+            src/node-types.json
+            src/parser.c
+            src/tree_sitter/
+
+  docs:
+    name: Generated docs (EN/RU/ZH)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Build generated docs from root-docs/ source units
+        run: node scripts/build-docs.mjs
+
+      - name: Upload generated docs
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-generated
+          retention-days: 7
+          path: |
+            README.md
+            README.ru.md
+            README.zh.md
+            CHANGELOG.md
+            CHANGELOG.ru.md
+            CHANGELOG.zh.md

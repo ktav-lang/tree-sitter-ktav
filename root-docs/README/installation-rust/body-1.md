@@ -21,6 +21,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+The example above installs the **published** crate (`0.8.1`). Version
+0.9.0 is not published yet; to try this repository's 0.9.0 grammar
+from a local checkout before it is published, depend on it by path
+instead:
+
+```toml
+[dependencies]
+tree-sitter-ktav    = { path = "../tree-sitter-ktav" }
+```
+
 >>>>> lang=ru
 ## Установка
 
@@ -42,6 +52,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("{}", tree.root_node().to_sexp());
     Ok(())
 }
+```
+
+Пример выше устанавливает **опубликованный** крейт (`0.8.1`). Версия
+0.9.0 ещё не опубликована; чтобы попробовать грамматику 0.9.0 из этого
+репозитория до публикации, подключите её по локальному пути:
+
+```toml
+[dependencies]
+tree-sitter-ktav    = { path = "../tree-sitter-ktav" }
 ```
 
 >>>>> lang=zh
@@ -67,3 +86,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+上面的示例安装的是**已发布**的 crate（`0.8.1`）。0.9.0 尚未发布；要在
+发布前试用本仓库的 0.9.0 语法包，请改用本地路径依赖：
+
+```toml
+[dependencies]
+tree-sitter-ktav    = { path = "../tree-sitter-ktav" }
+```
