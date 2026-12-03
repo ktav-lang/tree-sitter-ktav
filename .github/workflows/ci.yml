@@ -111,3 +111,45 @@ jobs:
       - run: npm ci
       - run: node -e "require('./bindings/node')"
       - run: npm test
+
+  # Smoke-checks the artifacts that actually ship: the npm .tgz from
+  # `npm pack` and the Cargo .crate from `cargo package`. Each is
+  # consumed from a throwaway directory that cannot resolve back to
+  # the checkout (npm: the resolved module must live in the consumer's
+  # own node_modules; Cargo: a path dependency on the extracted crate
+  # only), its mandatory shipped files are checked, and a simple valid
+  # Ktav line is parsed through the packaged grammar. Not a corpus
+  # run — grammar behavior is covered by the jobs above.
+  package-smoke:
+    name: packaged npm tgz / Cargo crate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install tree-sitter CLI
+        run: npm install -g tree-sitter-cli@0.26.8
+      # The publish flow ships the freshly generated parser; pack the
+      # same content here.
+      - run: tree-sitter generate
+
+      - name: npm pack
+        run: npm pack --pack-destination "$RUNNER_TEMP"
+      - name: npm tgz ships everything and parses from the consumer's node_modules
+        run: |
+          node scripts/ci-pack-smoke.mjs npm . "$RUNNER_TEMP"/tree-sitter-ktav-*.tgz "$RUNNER_TEMP"/npm-smoke
+
+      - name: cargo package
+        run: cargo package --no-verify --allow-dirty
+      - name: Unpack the .crate
+        run: |
+          mkdir -p "$RUNNER_TEMP/crate-smoke/crate"
+          tar -xzf target/package/tree-sitter-ktav-*.crate -C "$RUNNER_TEMP/crate-smoke/crate" --strip-components=1
+      - name: .crate ships everything; write path-only consumer crate
+        run: node scripts/ci-pack-smoke.mjs crate . "$RUNNER_TEMP/crate-smoke/crate" "$RUNNER_TEMP/crate-smoke"
+      - name: Consumer builds and parses using only the extracted crate
+        run: cargo test
+        working-directory: ${{ runner.temp }}/crate-smoke/consumer
