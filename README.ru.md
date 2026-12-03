@@ -57,6 +57,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+Пример выше устанавливает **опубликованный** крейт (`0.8.1`). Версия
+0.9.0 ещё не опубликована; чтобы попробовать грамматику 0.9.0 из этого
+репозитория до публикации, подключите её по локальному пути:
+
+```toml
+[dependencies]
+tree-sitter-ktav    = { path = "../tree-sitter-ktav" }
+```
+
 ### Node.js (пакет `tree-sitter`)
 
 Пакет npm содержит исходники нативного модуля, а не готовые `.node`-бинарники.
@@ -187,8 +196,13 @@ cargo test                   # тесты Rust, включая проверку 
 
 ## Статус
 
-`0.8.1` — Tree-sitter-грамматика синтаксиса [Ktav 0.8.1](https://github.com/ktav-lang/spec/blob/v0.8.1/versions/0.8/spec.md).
-Грамматика разбирает все закреплённые валидные фикстуры spec 0.8 без
+`0.9.0` — Tree-sitter-грамматика синтаксиса [Ktav 0.8.1](https://github.com/ktav-lang/spec/blob/v0.8.1/versions/0.8/spec.md); Ktav 0.9 сохраняет этот синтаксис ([черновик 0.9](https://github.com/ktav-lang/spec/blob/6390786b6de71823d8cae496e5e270bd10950238/versions/0.9/spec.md)).
+Грамматика проверяется набором конформности на Rust по корпусу,
+закреплённому в `spec/versions/0.8` (Ktav **0.8.1**, 340 фикстур:
+228 valid, 90 invalid, 5 unrepresentable, 4 parseable-unrepresentable,
+13 strict-lossy); Tree-sitter job в CI покрывает только свой корпус в
+`test/corpus`. Runner конформности остаётся закреплённым на 0.8: корпус
+черновика 0.9 в него не подключён. Она разбирает все закреплённые валидные фикстуры spec 0.8 без
 ошибок и сверяет корневой Object/Array с JSON-оракулом. Каждая
 невалидная фикстура даёт синтаксическую ошибку, кроме случаев, где
 нужна проверка ключей (`DuplicateKey`, `KeyPathConflict`) или исходных

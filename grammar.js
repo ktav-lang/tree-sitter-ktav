@@ -3,6 +3,10 @@
  *
  * Spec: https://github.com/ktav-lang/spec/blob/main/versions/0.8/spec.md
  *
+ * 0.9.0: metadata alignment only. Ktav 0.9 (spec `main`
+ * `6390786b6de71823d8cae496e5e270bd10950238`) keeps the 0.8.1 syntax,
+ * so no parsing rules change from 0.8.1.
+ *
  * Ktav is line-oriented. Every line is one of:
  *   - blank
  *   - a comment (`## ...`)  ← NOTE: double-hash in 0.5.0; single `#` is content
