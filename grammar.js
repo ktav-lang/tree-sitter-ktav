@@ -3,8 +3,8 @@
  *
  * Spec: https://github.com/ktav-lang/spec/blob/main/versions/0.8/spec.md
  *
- * 0.9.0: metadata alignment only. Ktav 0.9 (spec `main`
- * `6390786b6de71823d8cae496e5e270bd10950238`) keeps the 0.8.1 syntax,
+ * 0.9.0: updated conformance corpus. Ktav 0.9 (spec `main`
+ * `e946fa0a2c4fbc0529c4f47c6f0ee516c0216a76`) keeps the 0.8.1 syntax,
  * so no parsing rules change from 0.8.1.
  *
  * Ktav is line-oriented. Every line is one of:

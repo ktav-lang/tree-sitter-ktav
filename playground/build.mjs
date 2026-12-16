@@ -1,4 +1,4 @@
-// Builds the playground inputs: the grammar as WASM and the spec 0.8 corpus as data.json.
+// Builds the playground inputs: the grammar as WASM and the spec 0.9 corpus as data.json.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '..');
-const corpus = path.join(repo, 'spec/versions/0.8/tests');
+const corpus = path.join(repo, 'spec/versions/0.9/tests');
 const CATEGORIES = ['valid', 'invalid', 'parseable-unrepresentable', 'strict-lossy'];
 // Invalid categories a context-free grammar cannot detect.
 const NON_SYNTAX = ['DuplicateKey', 'KeyPathConflict', 'InvalidUtf8'];

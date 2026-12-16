@@ -110,7 +110,7 @@ function update() {
 
 function renderInfo(edited) {
   if (!current) {
-    $('info').innerHTML = '<span class="muted">Free text. Pick a spec 0.8 fixture from the list or press “Run the whole corpus”.</span>';
+    $('info').innerHTML = '<span class="muted">Free text. Pick a spec 0.9 fixture from the list or press “Run the whole corpus”.</span>';
     return;
   }
   const expect = {
@@ -165,7 +165,7 @@ function runAll() {
     + (f.expectedError ? ` <span class="muted">${esc(f.expectedError)}</span>` : '');
   const rows = Object.entries(stats).map(([c, s]) =>
     `<tr><td>${esc(c)}</td><td>${s.total}</td><td class="ok">${s.ok}</td><td class="${s.bad ? 'bad' : 'muted'}">${s.bad}</td></tr>`);
-  $('report').innerHTML = `<h3>spec 0.8 corpus: ${failures.length
+  $('report').innerHTML = `<h3>spec 0.9 corpus: ${failures.length
     ? `<span class="bad">${failures.length} unexpected result(s)</span>`
     : '<span class="ok">every fixture as expected</span>'}</h3>
     <table><tr><th>category</th><th>files</th><th>as expected</th><th>unexpected</th></tr>${rows.join('')}</table>

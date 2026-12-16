@@ -13,20 +13,7 @@ For the format specification's own history, see the
 
 ## Unreleased
 
-- Prepare **0.9.0** (metadata alignment only, not yet released): the
-  crate, npm and Tree-sitter metadata versions move to 0.9.0, and the
-  spec submodule pointer moves to spec `main`
-  (`6390786b6de71823d8cae496e5e270bd10950238`). Ktav 0.9 keeps the
-  0.8.1 syntax: no parsing rules change, the emitted AST and every
-  corpus expectation are unchanged. The conformance runner stays
-  pinned to `spec/versions/0.8` (Ktav **0.8.1**, 340 fixtures across
-  five categories: 228 valid, 90 invalid, 5 unrepresentable,
-  4 parseable-unrepresentable, 13 strict-lossy), walked by the Rust
-  conformance suite under `cargo test`; the Tree-sitter CI job covers
-  only its own corpus in `test/corpus`. Tree-sitter checks parse
-  success and the root kind only — it is not the normative semantic
-  parser. The 0.9 draft corpus (412 fixtures) is not wired into the
-  grammar runner.
+- Update the Rust conformance suite and playground to the Ktav 0.9 corpus (`e946fa0a2c4fbc0529c4f47c6f0ee516c0216a76`).
 - Generated parser sources stay verified in CI, not locally: pinned
   `tree-sitter-cli` (0.26.8) runs `tree-sitter generate` before the
   corpus tests on Ubuntu, macOS and Windows, and `git diff --exit-code`

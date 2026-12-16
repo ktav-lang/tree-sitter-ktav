@@ -271,7 +271,7 @@ fn empty_pair_value_parses_at_eof() {
 
 fn spec_nul_fixture() -> Option<PathBuf> {
     let p = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("spec/versions/0.8/tests/valid/key_escaping")
+        .join("spec/versions/0.9/tests/valid/key_escaping")
         .join("unicode_escape_nul_inline_value.canonical.ktav");
     p.is_file().then_some(p)
 }

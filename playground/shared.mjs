@@ -1,10 +1,10 @@
 // Shared by the page and the headless check.
 
 // Sample document covering the syntax added between spec 0.6 and 0.8.
-export const DEMO = `## Ktav 0.8 — tree-sitter-ktav playground
+export const DEMO = `## Ktav 0.9 — tree-sitter-ktav playground
 name: tree-sitter-ktav
 title: Ktav — כְּתָב
-version: 0.8.0
+version: 0.9.0
 port: 8080
 ratio: 0.75
 avogadro: 6.022e23

@@ -197,19 +197,7 @@ so consumers do not need the CLI to build.
 
 ## Status
 
-`0.9.0` — Tree-sitter grammar targeting the syntax in [Ktav 0.8.1](https://github.com/ktav-lang/spec/blob/v0.8.1/versions/0.8/spec.md); Ktav 0.9 keeps this syntax ([0.9 draft](https://github.com/ktav-lang/spec/blob/6390786b6de71823d8cae496e5e270bd10950238/versions/0.9/spec.md)).
-The grammar is verified against the corpus pinned at `spec/versions/0.8`
-(Ktav **0.8.1**, 340 fixtures: 228 valid, 90 invalid, 5 unrepresentable,
-4 parseable-unrepresentable, 13 strict-lossy) by the Rust conformance
-suite; the Tree-sitter CI job covers only its own corpus in `test/corpus`.
-The conformance runner stays pinned to 0.8: the 0.9 draft corpus is not
-wired into it. It parses every pinned spec 0.8 valid fixture without error and
-checks each Object/Array root against its JSON oracle. Every invalid
-fixture yields a syntax error except those needing key validation
-(`DuplicateKey`, `KeyPathConflict`) or pre-parse UTF-8 byte validation
-(`InvalidUtf8`). Tree-sitter supplies
-editor syntax trees; it does not perform the semantic validation of the
-reference Rust parser.
+Tree-sitter 0.9.0 follows the [Ktav 0.8.1 syntax](https://github.com/ktav-lang/spec/blob/v0.8.1/versions/0.8/spec.md) retained by [Ktav 0.9](https://github.com/ktav-lang/spec/blob/e946fa0a2c4fbc0529c4f47c6f0ee516c0216a76/versions/0.9/README.md). The Rust conformance suite checks `spec/versions/0.9/tests` (427 fixtures: 240 valid, 165 invalid, 5 unrepresentable, 4 parseable-unrepresentable and 13 strict-lossy). It checks syntax and root kinds, not diagnostic spans or semantic equivalence. `DuplicateKey`, `KeyPathConflict` and `InvalidUtf8` require key or byte validation outside the grammar. The Tree-sitter CLI runs `test/corpus` separately.
 
 ## License
 
