@@ -1,5 +1,5 @@
 //! Conformance test: walk the language-agnostic Ktav test suite under
-//! `spec/versions/0.8/tests/` (a git submodule of `ktav-lang/spec`) and
+//! `spec/versions/0.9/tests/` (a git submodule of `ktav-lang/spec`) and
 //! exercise the tree-sitter grammar against every fixture.
 //!
 //! For tree-sitter we cannot validate full structural conformance the
@@ -30,8 +30,9 @@ use std::fs;
 use std::path::{Component, Path, PathBuf};
 
 fn spec_tests_dir() -> PathBuf {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("spec/versions/0.8/tests");
-    let spec = fs::read_to_string(root.join("../spec.md")).expect("pinned spec document missing");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("spec/versions/0.9/tests");
+    let spec =
+        fs::read_to_string(root.join("../../0.8/spec.md")).expect("pinned spec document missing");
     assert!(
         spec.lines().any(|line| line.trim() == "**Version:** 0.8.1"),
         "spec/versions/0.8 is not the Ktav 0.8.1 specification"
@@ -60,8 +61,8 @@ fn spec_tests_dir() -> PathBuf {
     );
 
     let expected = [
-        ("valid", 228_u64),
-        ("invalid", 90),
+        ("valid", 240_u64),
+        ("invalid", 165),
         ("unrepresentable", 5),
         ("parseable-unrepresentable", 4),
         ("strict-lossy", 13),
@@ -160,6 +161,8 @@ fn spec_tests_dir() -> PathBuf {
             input.display()
         );
     }
+
+    assert_eq!(raw_inputs.len(), 51, "raw fixture inventory changed");
 
     for (category, count) in expected {
         let category_entry = categories[category]
