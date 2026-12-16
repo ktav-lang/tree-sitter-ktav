@@ -196,19 +196,7 @@ cargo test                   # тесты Rust, включая проверку 
 
 ## Статус
 
-`0.9.0` — Tree-sitter-грамматика синтаксиса [Ktav 0.8.1](https://github.com/ktav-lang/spec/blob/v0.8.1/versions/0.8/spec.md); Ktav 0.9 сохраняет этот синтаксис ([черновик 0.9](https://github.com/ktav-lang/spec/blob/6390786b6de71823d8cae496e5e270bd10950238/versions/0.9/spec.md)).
-Грамматика проверяется набором конформности на Rust по корпусу,
-закреплённому в `spec/versions/0.8` (Ktav **0.8.1**, 340 фикстур:
-228 valid, 90 invalid, 5 unrepresentable, 4 parseable-unrepresentable,
-13 strict-lossy); Tree-sitter job в CI покрывает только свой корпус в
-`test/corpus`. Runner конформности остаётся закреплённым на 0.8: корпус
-черновика 0.9 в него не подключён. Она разбирает все закреплённые валидные фикстуры spec 0.8 без
-ошибок и сверяет корневой Object/Array с JSON-оракулом. Каждая
-невалидная фикстура даёт синтаксическую ошибку, кроме случаев, где
-нужна проверка ключей (`DuplicateKey`, `KeyPathConflict`) или исходных
-байтов UTF-8 до разбора (`InvalidUtf8`). Tree-sitter
-строит синтаксическое дерево для редакторов и не заменяет
-семантическую проверку эталонного Rust-парсера.
+Tree-sitter 0.9.0 следует [синтаксису Ktav 0.8.1](https://github.com/ktav-lang/spec/blob/v0.8.1/versions/0.8/spec.md), сохранённому в [Ktav 0.9](https://github.com/ktav-lang/spec/blob/e946fa0a2c4fbc0529c4f47c6f0ee516c0216a76/versions/0.9/README.md). Тесты на Rust проверяют `spec/versions/0.9/tests` (427 примеров: 240 valid, 165 invalid, 5 unrepresentable, 4 parseable-unrepresentable и 13 strict-lossy). Они проверяют синтаксис и тип корня, но не диапазоны диагностик или семантическую эквивалентность. Для `DuplicateKey`, `KeyPathConflict` и `InvalidUtf8` нужна проверка ключей или байтов вне грамматики. Tree-sitter CLI отдельно проверяет `test/corpus`.
 
 ## Лицензия
 

@@ -12,16 +12,7 @@
 
 ## 未发布
 
-- 准备 **0.9.0**（仅同步元数据，尚未发布）：crate、npm 与 Tree-sitter
-  元数据版本升至 0.9.0，spec 子模块指针移动到规范的 `main`
-  （`6390786b6de71823d8cae496e5e270bd10950238`）。Ktav 0.9 保留 0.8.1
-  语法：解析规则不变，生成的 AST 与全部语料预期均保持不变。一致性
-  runner 保持固定在 `spec/versions/0.8`（Ktav **0.8.1**，五类共 340 个
-  样例：228 valid、90 invalid、5 unrepresentable、
-  4 parseable-unrepresentable、13 strict-lossy），由 `cargo test` 下的
-  Rust 一致性套件遍历；CI 的 Tree-sitter 作业只覆盖 `test/corpus` 中
-  自己的语料。Tree-sitter 只检查解析成功与根类型——它不是规范性
-  语义解析器。0.9 草案语料（412 个样例）未接入语法 runner。
+- 将 Rust 一致性测试和交互示例切换到 Ktav 0.9 语料库 (`e946fa0a2c4fbc0529c4f47c6f0ee516c0216a76`).
 - 生成的解析器源码继续在 CI 中（而非本地）验证：固定的
   `tree-sitter-cli`（0.26.8）在 Ubuntu、macOS 和 Windows 上于语料测试
   之前运行 `tree-sitter generate`，并用 `git diff --exit-code` 保护

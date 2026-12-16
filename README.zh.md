@@ -190,16 +190,7 @@ CLI 即可构建。
 
 ## 状态
 
-`0.9.0` — 面向 [Ktav 0.8.1](https://github.com/ktav-lang/spec/blob/v0.8.1/versions/0.8/spec.md) 语法的 Tree-sitter 语法包；Ktav 0.9 保留该语法（[0.9 草案](https://github.com/ktav-lang/spec/blob/6390786b6de71823d8cae496e5e270bd10950238/versions/0.9/spec.md)）。
-语法包由 Rust 一致性套件在固定于 `spec/versions/0.8` 的语料上验证
-（Ktav **0.8.1**，340 个样例：228 valid、90 invalid、5 unrepresentable、
-4 parseable-unrepresentable、13 strict-lossy）；CI 的 Tree-sitter 作业只
-覆盖 `test/corpus` 中自己的语料。一致性 runner 保持固定在 0.8：0.9 草案
-语料未接入其中。语法可无错误地解析所有固定的 spec 0.8 有效样例，并将每个根
-Object/Array 与 JSON 预期结果核对。除需验证键的错误（`DuplicateKey`、
-`KeyPathConflict`）或解析前检查原始 UTF-8 字节的错误（`InvalidUtf8`）外，
-每个无效样例都会产生语法错误。
-Tree-sitter 为编辑器构建语法树，不代替参考 Rust 解析器的语义校验。
+Tree-sitter 0.9.0 遵循 [Ktav 0.9](https://github.com/ktav-lang/spec/blob/e946fa0a2c4fbc0529c4f47c6f0ee516c0216a76/versions/0.9/README.md) 沿用的 [Ktav 0.8.1 语法](https://github.com/ktav-lang/spec/blob/v0.8.1/versions/0.8/spec.md)。Rust 一致性测试检查 `spec/versions/0.9/tests`（427 个样例：240 valid、165 invalid、5 unrepresentable、4 parseable-unrepresentable、13 strict-lossy），验证语法和根节点类型，不验证诊断范围或语义等价性。`DuplicateKey`、`KeyPathConflict` 和 `InvalidUtf8` 需要在语法之外验证键或字节。Tree-sitter CLI 单独测试 `test/corpus`。
 
 ## 许可证
 
