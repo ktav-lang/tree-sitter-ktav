@@ -10,7 +10,7 @@
 
 **Languages:** [English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md) · **简体中文**
 
-## 未发布
+## [0.9.0] — 2026-12-16
 
 - 将 Rust 一致性测试和交互示例切换到 Ktav 0.9 语料库 (`e946fa0a2c4fbc0529c4f47c6f0ee516c0216a76`).
 - 生成的解析器源码继续在 CI 中（而非本地）验证：固定的

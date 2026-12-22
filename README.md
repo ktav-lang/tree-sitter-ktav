@@ -42,7 +42,7 @@ this crate / npm package is the one for Ktav.
 ```toml
 [dependencies]
 tree-sitter         = "0.25"
-tree-sitter-ktav    = "0.8.1"
+tree-sitter-ktav    = "0.9.0"
 ```
 
 ```rust
@@ -57,10 +57,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-The example above installs the **published** crate (`0.8.1`). Version
-0.9.0 is not published yet; to try this repository's 0.9.0 grammar
-from a local checkout before it is published, depend on it by path
-instead:
+To use the grammar from a local checkout, depend on it by path:
 
 ```toml
 [dependencies]

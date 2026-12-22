@@ -38,7 +38,7 @@ JSON 相同（标量、数组、对象、`null`、布尔值），但字符串不
 ```toml
 [dependencies]
 tree-sitter         = "0.25"
-tree-sitter-ktav    = "0.8.1"
+tree-sitter-ktav    = "0.9.0"
 ```
 
 ```rust
@@ -53,8 +53,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-上面的示例安装的是**已发布**的 crate（`0.8.1`）。0.9.0 尚未发布；要在
-发布前试用本仓库的 0.9.0 语法包，请改用本地路径依赖：
+如需使用本地检出的语法包，请改用路径依赖：
 
 ```toml
 [dependencies]

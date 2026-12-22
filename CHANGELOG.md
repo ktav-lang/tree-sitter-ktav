@@ -11,7 +11,7 @@ For the format specification's own history, see the
 
 **Languages:** **English** · [Русский](CHANGELOG.ru.md) · [简体中文](CHANGELOG.zh.md)
 
-## Unreleased
+## [0.9.0] — 2026-12-16
 
 - Update the Rust conformance suite and playground to the Ktav 0.9 corpus (`e946fa0a2c4fbc0529c4f47c6f0ee516c0216a76`).
 - Generated parser sources stay verified in CI, not locally: pinned
