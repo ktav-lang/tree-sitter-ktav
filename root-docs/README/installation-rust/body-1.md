@@ -6,7 +6,7 @@
 ```toml
 [dependencies]
 tree-sitter         = "0.25"
-tree-sitter-ktav    = "0.8.1"
+tree-sitter-ktav    = "0.9.0"
 ```
 
 ```rust
@@ -21,10 +21,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-The example above installs the **published** crate (`0.8.1`). Version
-0.9.0 is not published yet; to try this repository's 0.9.0 grammar
-from a local checkout before it is published, depend on it by path
-instead:
+To use the grammar from a local checkout, depend on it by path:
 
 ```toml
 [dependencies]
@@ -39,7 +36,7 @@ tree-sitter-ktav    = { path = "../tree-sitter-ktav" }
 ```toml
 [dependencies]
 tree-sitter         = "0.25"
-tree-sitter-ktav    = "0.8.1"
+tree-sitter-ktav    = "0.9.0"
 ```
 
 ```rust
@@ -54,9 +51,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-Пример выше устанавливает **опубликованный** крейт (`0.8.1`). Версия
-0.9.0 ещё не опубликована; чтобы попробовать грамматику 0.9.0 из этого
-репозитория до публикации, подключите её по локальному пути:
+Чтобы использовать грамматику из локальной копии репозитория,
+подключите её по пути:
 
 ```toml
 [dependencies]
@@ -71,7 +67,7 @@ tree-sitter-ktav    = { path = "../tree-sitter-ktav" }
 ```toml
 [dependencies]
 tree-sitter         = "0.25"
-tree-sitter-ktav    = "0.8.1"
+tree-sitter-ktav    = "0.9.0"
 ```
 
 ```rust
@@ -86,8 +82,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-上面的示例安装的是**已发布**的 crate（`0.8.1`）。0.9.0 尚未发布；要在
-发布前试用本仓库的 0.9.0 语法包，请改用本地路径依赖：
+如需使用本地检出的语法包，请改用路径依赖：
 
 ```toml
 [dependencies]
